@@ -1,3 +1,4 @@
+import { csvCell } from "@/lib/training";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -176,7 +177,7 @@ function Students() {
   data.pr.forEach((x) => { const r = classWeak.get(x.topic) ?? { a: 0, c: 0 }; r.a += x.attempted; r.c += x.correct; classWeak.set(x.topic, r); });
   const cw = [...classWeak.entries()].filter(([, v]) => v.a >= 3).map(([t, v]) => ({ t, acc: Math.round((v.c / v.a) * 100) })).sort((a, b) => a.acc - b.acc).slice(0, 8);
   function download() {
-    const csv = ["Name,Email,College,Branch,Year,Points,Tests,Avg accuracy,Weak topics", ...rows.map((r) => [r.full_name, r.email, r.college, r.branch, r.year, r.points, r.tests, r.avg ?? "", r.weak.join("; ")].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+    const csv = ["Name,Email,College,Branch,Year,Points,Tests,Avg accuracy,Weak topics", ...rows.map((r) => [r.full_name, r.email, r.college, r.branch, r.year, r.points, r.tests, r.avg ?? "", r.weak.join("; ")].map(csvCell).join(","))].join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "student-report.csv"; a.click();
   }
   return (
