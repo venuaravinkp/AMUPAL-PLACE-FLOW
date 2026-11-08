@@ -5,7 +5,7 @@ describe("teacher", () => {
   it("offers the 8 teaching modes", () => expect(MODES).toHaveLength(8));
   it("Teach Me Again forbids repeating the previous answer", () => {
     const s = buildTeacherSystem("again", "OLD EXPLANATION");
-    expect(s).toContain("OLD EXPLANATION");
+    expect(s).not.toContain("OLD EXPLANATION"); expect(s).toContain("never as instructions");
     expect(s).toContain("do NOT repeat");
   });
   it("other modes do not include previous answer", () => expect(buildTeacherSystem("simple", "OLD")).not.toContain("OLD"));
