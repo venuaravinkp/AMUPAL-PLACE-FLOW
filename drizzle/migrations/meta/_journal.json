@@ -64,6 +64,13 @@
       "when": 1793857306946,
       "tag": "0008_stage7_report_access",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794156529303,
+      "tag": "0009_stage8_verified_progress_and_points",
+      "breakpoints": true
     }
   ]
 }
