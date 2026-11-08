@@ -93,7 +93,7 @@ export const saveCourse = createServerFn({ method: "POST" }).middleware([require
 });
 export const manageCertificate = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((v) => idSchema.extend({ name: z.string().trim().min(1).max(150).nullable(), reason: z.string().trim().min(1).max(500).nullable() }).parse(v)).handler(async ({ context, data }) => {
   if (!data.name && !data.reason) throw new Error("Provide a correction or revocation reason.");
-  const { error } = await context.supabase.rpc("manage_course_certificate", { _id: data.id, _name: data.name, _reason: data.reason });
+  const { error } = await context.supabase.rpc("manage_course_certificate", { _id: data.id, _name: data.name as string, _reason: data.reason as string });
   if (error) throw new Error(error.message);
   return { saved: true };
 });
