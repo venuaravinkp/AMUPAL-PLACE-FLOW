@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getLesson, passed, scoreQuiz } from "./lessons";
-import { assignmentSchema } from "./training";
+import { assignmentSchema, mergeVerifiedLessonResult } from "./training";
 
 const idSchema = z.object({ id: z.string().uuid() });
 export const submitVerifiedQuiz = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
@@ -14,7 +14,8 @@ export const submitVerifiedQuiz = createServerFn({ method: "POST" }).middleware(
     const { data: old, error: readError } = await context.supabase.from("verified_lesson_results").select("score,completed").eq("user_id", context.userId).eq("lesson_slug", data.slug).maybeSingle();
     if (readError) throw new Error("Saved quiz results could not be checked.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("verified_lesson_results").upsert({ user_id: context.userId, lesson_slug: data.slug, score: Math.max(score, old?.score ?? 0), total: lesson.quiz.length, completed: completed || !!old?.completed, updated_at: new Date().toISOString() });
+    const savedResult = mergeVerifiedLessonResult(old, score, lesson.quiz.length, completed);
+    const { error } = await supabaseAdmin.from("verified_lesson_results").upsert({ user_id: context.userId, lesson_slug: data.slug, ...savedResult, updated_at: new Date().toISOString() }, { onConflict: "user_id,lesson_slug" });
     if (error) throw new Error("Quiz result could not be saved.");
     return { score, total: lesson.quiz.length, completed };
   });
