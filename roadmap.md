@@ -19,3 +19,4 @@
   - [ ] Audit and repair scoring, assessment access and private records
   - [ ] Run regression tests and desktop/mobile route checks
   - [ ] Review deep security scan results when available
+- [ ] Company-wise LeetCode preparation — source CSV import, company/question browsing, AI teaching, personal progress and admin dataset controls
