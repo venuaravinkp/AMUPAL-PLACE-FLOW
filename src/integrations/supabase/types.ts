@@ -272,6 +272,105 @@ export type Database = {
           },
         ]
       }
+      leetcode_companies: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slug: string
+          source_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+          source_url?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+          source_url?: string
+        }
+        Relationships: []
+      }
+      leetcode_company_entries: {
+        Row: {
+          acceptance_rate: number
+          company_id: string
+          created_at: string
+          frequency: number
+          id: string
+          question_id: string
+          time_period: string
+        }
+        ComputedFields: never
+        Insert: {
+          acceptance_rate: number
+          company_id: string
+          created_at?: string
+          frequency: number
+          id?: string
+          question_id: string
+          time_period: string
+        }
+        Update: {
+          acceptance_rate?: number
+          company_id?: string
+          created_at?: string
+          frequency?: number
+          id?: string
+          question_id?: string
+          time_period?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leetcode_company_entries_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "leetcode_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leetcode_company_entries_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "leetcode_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leetcode_questions: {
+        Row: {
+          canonical_url: string
+          created_at: string
+          difficulty: string
+          id: string
+          title: string
+          topics: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          canonical_url: string
+          created_at?: string
+          difficulty: string
+          id?: string
+          title: string
+          topics?: string[]
+        }
+        Update: {
+          canonical_url?: string
+          created_at?: string
+          difficulty?: string
+          id?: string
+          title?: string
+          topics?: string[]
+        }
+        Relationships: []
+      }
       lesson_progress: {
         Row: {
           completed: boolean
@@ -575,6 +674,51 @@ export type Database = {
             columns: ["question_id"]
             isOneToOne: false
             referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_coding_progress: {
+        Row: {
+          attempt_count: number
+          id: string
+          last_attempted_at: string
+          notes: string
+          question_id: string
+          solved_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_count?: number
+          id?: string
+          last_attempted_at?: string
+          notes?: string
+          question_id: string
+          solved_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          attempt_count?: number
+          id?: string
+          last_attempted_at?: string
+          notes?: string
+          question_id?: string
+          solved_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_coding_progress_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "leetcode_questions"
             referencedColumns: ["id"]
           },
         ]

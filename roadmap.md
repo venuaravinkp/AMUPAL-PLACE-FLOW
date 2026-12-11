@@ -20,3 +20,8 @@
   - [ ] Run regression tests and desktop/mobile route checks
   - [ ] Review deep security scan results when available
 - [ ] Company-wise LeetCode preparation — source CSV import, company/question browsing, AI teaching, personal progress and admin dataset controls
+  - [x] Step 1 — Database tables, role-scoped catalog access, admin catalog writes and owner-only progress
+  - [ ] Step 2 — Import the permitted GitHub dataset with its source attribution
+  - [ ] Step 3 — Add authenticated catalog/progress access and admin import controls
+  - [ ] Step 4 — Build company/question browsing, filters and student progress views
+  - [ ] Step 5 — Add focused tests and verify the desktop/mobile student flow
